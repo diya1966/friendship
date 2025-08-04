@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diya's Friendship Gift</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Pacifico', cursive; background: linear-gradient(to top right, #ffe6ec, #cdeaff); }
+    .container { text-align: center; padding: 60px 20px; }
+    h1 { font-size: 3em; color: #f26b98; }
+    p { font-size: 1.5em; }
+    .btn {
+      padding: 12px 28px; background-color: #ff7aa8; color: white; border: none;
+      border-radius: 30px; cursor: pointer; font-size: 1em; margin: 10px; transition: all 0.3s ease;
+    }
+    .btn:hover { background-color: #e85c91; box-shadow: 0 0 12px #ffc2d4; }
+    #thankCard { background-color: white; padding: 30px; margin: 30px auto; max-width: 500px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);}
+    .heart { position: absolute; width: 20px; height: 20px; background-color: pink; transform: rotate(45deg); animation: floatHeart 6s infinite ease-in; z-index: 1; }
+    .heart::before, .heart::after { content: ""; position: absolute; width: 20px; height: 20px; background-color: pink; border-radius: 50%; }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { top: 0; left: -10px; }
+    @keyframes floatHeart { 0% { transform: translateY(0) rotate(45deg); opacity: 1; } 100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; } }
+    #allContentForPDF { display: none; }
+    #allContentForPDF section {
+      background: white; margin: 30px auto; max-width: 600px; border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); padding: 30px 24px; page-break-after: always;
+    }
+    #allContentForPDF h1 { color: #e85c91; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class="container" id="mainContent">
+    <h1>Thank You 💖</h1>
+    <div id="thankCard">
+      <p>Your friendship means the world to me.</p>
+      <p>Thank you for being a wonderful friend!</p>
+    </div>
+    <button class="btn" onclick="downloadWholeSitePDF()">Download My Whole Website as PDF 🎁</button>
+    <button class="btn" onclick="location.href='index.html'">Go to Home 🏠</button>
+  </div>
+
+  <!-- Hidden container for PDF content -->
+  <div id="allContentForPDF"></div>
+
+  <!-- Hearts Animation (optional) -->
+  <script>
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = Math.random() * 100 + 100 + 'vh';
+        heart.style.backgroundColor = ['#ffb6c1', '#ffc0cb', '#ff69b4'][Math.floor(Math.random() * 3)];
+        heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }
+    }
+    setInterval(createHearts, 1500);
+  </script>
+  <!-- html2pdf CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  <script>
+    async function downloadWholeSitePDF() {
+      // >>>>> INSERT YOUR PAGES BELOW <<<<<
+      const pages = [
+        'index.html',
+        'yatra.html',
+        'reason.html',
+        'gift.html',
+        'last.html',
+        // add more URLs here if you want
+      ];
+
+      let allContentDiv = document.getElementById('allContentForPDF');
+      allContentDiv.innerHTML = ''; // Clear from previous runs (in case)
+
+      // For each page, fetch and extract <main> content if present, else <body> (customize as needed)
+      for (let url of pages) {
+        try {
+          let res = await fetch(url);
+          let text = await res.text();
+          // Parse the HTML and try to get relevant content
+          let parser = new DOMParser();
+          let doc = parser.parseFromString(text, 'text/html');
+          let section = document.createElement('section');
+          // Try to get main, or fallback to container, or body
+          let mainContent = doc.querySelector('main') || doc.querySelector('.container') || doc.body;
+          section.innerHTML = mainContent.innerHTML;
+          // Optionally title the section with the filename (remove .html for neatness)
+          let title = document.createElement('h1');
+          title.textContent = url.replace('.html', '').replace(/^\w/, c => c.toUpperCase());
+          section.prepend(title);
+          allContentDiv.appendChild(section);
+        } catch (e) {
+          // Error handling: page missing or cross-origin
+          let section = document.createElement('section');
+          section.innerHTML = '<h1>' + url + '</h1><p style="color:red">Could not load this page.</p>';
+          allContentDiv.appendChild(section);
+        }
+      }
+
+      // Make visible so html2pdf picks it up (won't be seen by user)
+      allContentDiv.style.display = 'block';
+
+      html2pdf().from(allContentDiv).set({
+        filename: 'Diya_Whole_Website.pdf',
+        margin: 0.2,
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'] }
+      }).save().finally(() => {
+        allContentDiv.style.display = 'none';
+        allContentDiv.innerHTML = '';
+      });
+    }
+  </script>
+</body>
+</html>

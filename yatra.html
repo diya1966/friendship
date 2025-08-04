@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Yatra's Memories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+    }
+    h1 {
+      font-family: 'Dancing Script', cursive;
+    }
+    .fade-in {
+      animation: fadeIn 1.1s cubic-bezier(.48,.71,.38,1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    /* Unique card styles */
+    .fun-card { transition: transform .17s, box-shadow .24s; }
+    .card-1 { border: 3px solid #c79adc; background: #fbf2fd; }
+    .card-2 { border-left: 8px solid #ffc2e3; background: #fffbe5;}
+    .card-3 { box-shadow: 0 4px 24px #97dfff2a; background: #e7f8ff;}
+    .card-4 { border-radius: 2.5rem 1rem 1rem 2.5rem/2.5rem 3rem 2rem 2.7rem; border: 2.5px dashed #74d4f2; background: #f2fcff;}
+    .card-5 { background: #fff6f6; border: 2.6px solid #ffd6f1; box-shadow: 0 5px 19px #fd7bc720;}
+    .card-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.21rem;
+      color: #c763b3;
+      margin-bottom: 5px;
+      margin-top: 5px;
+    }
+    .card-funny {
+      color: #845370; 
+      font-size: .97rem;
+      margin-bottom: 2px;
+    }
+    .card-emotion {
+      color: #428dc0;
+      font-size: .99rem;
+    }
+    @media (max-width: 700px) {
+      h1 { font-size: 2.3rem; }
+      .card-caption { font-size: 1.01rem;}
+    }
+  </style>
+</head>
+<body class="min-h-screen py-10 px-4">
+  <div class="text-center mb-10 fade-in">
+    <h1 class="text-5xl text-pink-600">Our Beautiful Memories 💫</h1>
+    <p class="text-gray-700 mt-4">7 years And Thousand's of Memories🫂🥹😘. Here’s a few favorites, Yatra!💝🫀✨</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+    <!-- Memory 1 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden fun-card card-1 fade-in">
+      <img src="schday.jpg" alt="Picnic Chaos" class="w-full h-70 object-cover">
+      <div class="p-4">
+        <div class="card-caption">The start of "us"🫂✨</div>
+        <div class="card-funny">"Uniform Tight, Hair Messy, and yet we thought we were the Queens of the school!"😎👑</div>
+        <div class="card-emotion">"School gave us subjects, but the best lesson it gave me...was YOU."🥹😘</div>
+      </div>
+    </div>
+    <!-- Memory 2 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden fun-card card-2 fade-in">
+      <img src="gyanstra.jpg" alt="Birthday Surprise" class="w-full h-70 object-cover">
+      <div class="p-4">
+        <div class="card-caption">"Recharged at gyanstra⚡"</div>
+        <div class="card-funny">"Everyone was searching for inner peace..and we were in a perfect pose for the photo!"😅📸</div>
+        <div class="card-emotion">"Not a reunion.A reset.Gyanstra didn't just bring us back - It brought US Home"🥹🥰</div>
+      </div>
+    </div>
+    <!-- Memory 3 -->
+    <div class="bg-white rounded-xl shadow-md overflow-hidden fun-card card-4 fade-in">
+      <img src="soulmate.jpg" alt="Rain Dance" class="w-full h-70 object-cover">
+      <div class="p-4">
+        <div class="card-caption">"Pain Mila, But Peace Bhi"😌💊💕</div>
+        <div class="card-funny">My stomach was hurting,but meeting her healed my heart instead!💃😁</div>
+        <div class="card-emotion">"Sometimes pain becomes a reason to meet Someone Special....🫂😍</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-10">
+    <a href="reason.html" class="bg-pink-500 text-white px-6 py-3 rounded-full hover:bg-pink-600 transition">Next: Why I Love You 💖</a>
+  </div>
+  <!-- Sparkle Falling Effect Container -->
+<div id="sparkle-fall-container" aria-hidden="true"></div>
+
+<style>
+  #sparkle-fall-container {
+    position: fixed;
+    pointer-events: none;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .sparkle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    animation: sparkle-fall linear forwards;
+    opacity: 0.7;
+    z-index: 0;
+  }
+  .sparkle-shape {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 5px rgba(34, 229, 21, 0.133));
+    /* You can adjust color here */
+  }
+  @keyframes sparkle-fall {
+    0% {
+      transform: translateY(-24px) scale(0.7);
+      opacity: 0.85;
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) scale(1.05);
+      opacity: 0.1;
+    }
+  }
+</style>
+<script>
+  const sparkleContainer = document.getElementById('sparkle-fall-container');
+  const sparkleCount = 28;
+
+  function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    sparkle.style.left = Math.random() * 100 + 'vw';
+    sparkle.style.animationDuration = (5 + Math.random() * 7).toFixed(1) + 's';
+    sparkle.style.opacity = 0.65 + Math.random() * 0.35;
+    sparkle.style.fontSize = (10 + Math.random() * 10) + 'px';
+
+    // SVG sparkle shape (simple star or x)
+    sparkle.innerHTML = `
+      <svg class="sparkle-shape" viewBox="0 0 12 12" fill="none">
+        <g opacity="0.85">
+          <circle cx="6" cy="6" r="2.2" fill="#fff7cc"/>
+          <polygon points="6,0 7,5 12,6 7,7 6,12 5,7 0,6 5,5" fill="#fff7cc"/>
+        </g>
+      </svg>
+    `;
+    sparkleContainer.appendChild(sparkle);
+
+    setTimeout(() => {
+      sparkle.remove();
+      createSparkle(); // keep effect continuous
+    }, parseFloat(sparkle.style.animationDuration) * 1000);
+  }
+
+  for (let i = 0; i < sparkleCount; i++) {
+    setTimeout(createSparkle, i * 350);
+  }
+</script>
+</body>
+</html>

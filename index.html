@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Friendship Day</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #e390c3;
+      --blue: #99b6e8;
+      --purple: #bca4da;
+      --glass: rgba(255,255,255,0.23);
+      --stroke: rgba(232, 177, 177, 0.45);
+      --shadow: 0 10px 40px 0 #9593f348;
+    }
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(120deg, var(--pink), var(--blue), var(--purple), var(--blue));
+      background-size: 220% 180%;
+      animation: bgmove 11s ease-in-out infinite;
+    }
+    @keyframes bgmove {
+      0%, 100% {background-position: 0% 50%;}
+      50% {background-position: 100% 60%;}
+    }
+    /* Center everything! */
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      height: 100vh;
+      position: relative;
+    }
+    /* Confetti animation */
+    .confetti {
+      position: fixed;
+      top: -40px;
+      width: 16px; height: 16px;
+      z-index: 1;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: confettiDrop 6s linear forwards;
+      filter: hue-rotate(var(--deg));
+    }
+    @keyframes confettiDrop {
+      0% {transform: translateY(0) rotate(0deg);}
+      100% {transform: translateY(110vh) rotate(360deg);}
+    }
+    /* 3D Glassmorphism Card */
+    .glass-card {
+      position: relative;
+      padding: 2.7rem 2.1rem;
+      border-radius: 2.3rem;
+      background: var(--glass);
+      box-shadow: var(--shadow), 0 3px 0 #fff8;
+      border: 2.5px solid var(--stroke);
+      backdrop-filter: blur(20px) saturate(1.25);
+      -webkit-backdrop-filter: blur(20px) saturate(1.25);
+      max-width: 420px;
+      width: 96vw;
+      transition: transform 0.24s cubic-bezier(.44,.75,.41,1.17), box-shadow 0.36s;
+      will-change: transform;
+      cursor: pointer;
+      z-index: 9;
+      animation: floatin 1.3s cubic-bezier(.56,1.62,.57,.88);
+    }
+    @keyframes floatin {
+      0% {opacity: 0; transform: scale(.75) translateY(70px);}
+      100% {opacity: 1; transform: scale(1) translateY(0);}
+    }
+    h1 {
+      font-size: 2.7rem;
+      font-family: 'Dancing Script', cursive;
+      color: #d156a3;
+      margin-bottom: 16px;
+      letter-spacing: 1.2px;
+      text-shadow: 0 2px 8px #fbc2ebb6, 0 1px #fff7;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .glass-card p {
+      color: #9225d2;
+      font-size: 1.19rem;
+      margin-bottom: 22px;
+    }
+    .inputbox {
+      width: 100%;
+      padding: 1rem 1.1rem;
+      border-radius: 1.2rem;
+      border: none;
+      font-size: 1.2rem;
+      font-family: inherit;
+      background: rgba(230,227,255,0.44);
+      box-shadow: 0 2px 16px #e4aaff19 inset;
+      margin-bottom: 1.4rem;
+      transition: box-shadow 0.2s, border 0.2s;
+      border: 1.2px solid #eab1fc;
+      outline: none;
+      color: #7c288b;
+      font-weight: 700;
+    }
+    .inputbox:focus {
+      box-shadow: 0 0 0 3px #e7c0ff66;
+      border: 1.7px solid #c974e0;
+    }
+    .btn {
+      background: linear-gradient(90deg, #fa7fa8, #90bbe7 65%);
+      color: #fff;
+      font-size: 1.16rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      padding: 0.93rem 2.5rem;
+      border: none;
+      border-radius: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 2px 20px #e4aaff60;
+      transition: transform 0.17s cubic-bezier(.43,1.21,.44,1.08), box-shadow 0.23s, background 0.24s;
+      outline: none;
+      margin-top: 12px;
+      letter-spacing: 1px;
+    }
+    .btn:hover, .btn:focus {
+      transform: scale(1.06) translateY(-2px) perspective(60px) rotateX(5deg);
+      box-shadow: 0 4px 32px #93acf299, 0 0px 0 #fff4;
+      background: linear-gradient(90deg, #f23679 70%, #a6c1ee 100%);
+    }
+    @media (max-width: 465px) {
+      .glass-card {padding: 1.2rem 0.6rem;}
+      h1 {font-size: 1.7rem;}
+      .glass-card p {font-size: 1rem;}
+      .inputbox, .btn {font-size: 1.03rem;}
+    }
+  </style>
+</head>
+<body>
+  <div id="confetti-container"></div>
+  <div
+    class="glass-card"
+    id="friendship-card"
+    tabindex="0"
+    aria-label="Friendship Day Card"
+    title="Move your mouse!"
+  >
+    <h1>Hey Bestie! 💖</h1>
+    <p>Enter your name to continue</p>
+    <input
+      id="nameInput"
+      type="text"
+      placeholder="Your Name..."
+      class="inputbox"
+      autocomplete="off"
+      spellcheck="false"
+      maxlength="22"
+      aria-label="Your Name"
+    >
+    <br>
+    <button class="btn" onclick="checkName()">Let's Go!</button>
+  </div>
+  <script>
+    // 3D card tilt effect
+    const card = document.getElementById('friendship-card');
+    let bounds = null;
+    card.addEventListener('mouseenter', e => {
+      bounds = card.getBoundingClientRect();
+    });
+    card.addEventListener('mousemove', e => {
+      if (!bounds) return;
+      const x = e.clientX - bounds.left;
+      const y = e.clientY - bounds.top;
+      const centerX = bounds.width / 2;
+      const centerY = bounds.height / 2;
+      const rotateX = -(y - centerY) / 15;
+      const rotateY = (x - centerX) / 14;
+      card.style.transform = `perspective(800px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    ['mouseleave','blur'].forEach(evt => {
+      card.addEventListener(evt, () => {
+        card.style.transform = "";
+      });
+    });
+    // Confetti/bubbles
+    function randomColor() {
+      const colors = [
+        "#e67db7","#ffa502","#fbc2eb","#a6c1ee","#d2afff",
+        "#f37bb0","#ffa288","#7de5ed","#fff","gold"
+      ];
+      return colors[Math.floor(Math.random()*colors.length)];
+    }
+    function createConfetti() {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 99 + "vw";
+      c.style.background = randomColor();
+      c.style.borderRadius = (Math.random() < 0.5 ? "50%" : "16% 72% 36% 68%/60% 51% 88% 60%");
+      c.style.width = c.style.height = 12 + Math.random()*14 + "px";
+      c.style.setProperty("--deg", 20+(Math.random()*200) + "deg");
+      c.style.opacity = 0.55 + Math.random()*0.4;
+      document.getElementById("confetti-container").appendChild(c);
+      setTimeout(()=>c.remove(), 6200);
+    }
+    setInterval(createConfetti, 530);
+
+    // Navigation (unchanged)
+    function checkName() {
+      const name = document.getElementById("nameInput").value.toLowerCase().trim();
+      if (name === "yatra") {
+        window.location.href = "yatra.html";
+      } else if(name.length > 0){
+        window.location.href = "normal.html";
+      } else {
+        card.style.animation="shake .3s";
+        setTimeout(()=>card.style.animation="",340);
+      }
+    }
+    document.getElementById("nameInput").addEventListener('keydown',function(e){
+      if(e.key === 'Enter') checkName();
+    });
+
+    // Card shake for empty input
+    const shakeAnim = document.createElement('style');
+    shakeAnim.innerHTML = `
+      @keyframes shake {
+        0% {transform: translateX(0);}
+        25% {transform: translateX(-7px);}
+        50% {transform: translateX(6px);}
+        70% {transform: translateX(-4px);}
+        100%{transform: translateX(0);}
+      }
+    `;
+    document.head.appendChild(shakeAnim);
+  </script>
+  <audio id="bg-music" src="Ik Vaari Aa - Raabta (Arijit Singh) 320Kbps.mp3" loop></audio>
+<button id="music-btn"
+  aria-label="Play or Pause Music"
+  style="position:fixed; bottom:34px; right:34px; z-index:88; padding:12px 18px; border-radius:99px; background:rgba(232,177,232,0.72); border:none; box-shadow:0 4px 18px #a6c1ee33; color:#892997; font-family:'Poppins',sans-serif; font-weight:700; font-size:1.08rem; cursor:pointer; transition: background .19s;">
+  ⏸️ Music
+</button>
+<script>
+  const music = document.getElementById('bg-music');
+  const btn = document.getElementById('music-btn');
+  let playing = false;
+
+  function startMusic() {
+    music.volume = 0.35;
+    music.play().then(()=>{
+      playing = true;
+      btn.textContent = "⏸️ Music";
+    }).catch(()=>{ /* Autoplay blocked, wait for interaction */ });
+  }
+
+  // Try to play as soon as possible:
+  window.addEventListener('DOMContentLoaded', startMusic);
+  window.addEventListener('load', startMusic);
+
+  // If muted autoplay is fine for you (music starts muted, user must unmute):
+  // music.muted = true; music.play(); // then allow unmuting via btn
+
+  // Also start music on any user interaction if still paused
+  function playOnInteraction() {
+    if (!playing) {
+      startMusic();
+    }
+    document.removeEventListener('click', playOnInteraction);
+    document.removeEventListener('keydown', playOnInteraction);
+  }
+  document.addEventListener('click', playOnInteraction);
+  document.addEventListener('keydown', playOnInteraction);
+
+  // Allow manual toggle
+  btn.onclick = function() {
+    if (!playing) {
+      startMusic();
+    } else {
+      music.pause();
+      playing = false;
+      btn.textContent = "▶️ Music";
+    }
+  };
+</script>
+</body>
+</html>

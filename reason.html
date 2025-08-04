@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reasons Why I Love You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #ffe4e1 30%, #fcd5ce 100%);
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+   h1 {
+  /* font-family: 'Dancing Script', 'cursive'; */
+  font-size: 70px; /* Increased font size */
+  color: rgb(235, 68, 68); /* Changed to black */
+  line-height: 1.2;
+  margin-bottom: 1.3em;
+}
+
+@media (max-width:900px) {
+  h1 { font-size: 50px; }
+}
+@media (max-width:700px) {
+  h1 { font-size: 38px;}
+}
+@media (max-width:460px) {
+  h1 { font-size: 26px;}
+}
+
+    @keyframes glow-title {
+      from {filter: drop-shadow(0 0 0px #e46ebd98);}
+      to   {filter: drop-shadow(0 4px 20px #ffb3e6d5);}
+    }
+    .confetti-bg {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .confetti-star {
+      position: absolute;
+      width: 17px;
+      height: 17px;
+      opacity: 0.58;
+      filter: blur(0.7px);
+      animation: fall-stars 8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes fall-stars {
+      0% {top:-24px; opacity:0.8;}
+      80%{opacity:0.7;}
+      90%{opacity:0.3;}
+      100%{top:110vh; opacity:0.1;}
+    }
+    .flip-card {
+      background: transparent;
+      width: 270px;
+      height: 270px;
+      perspective: 1200px;
+      margin-bottom: 1.9em;
+      position: relative;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.7s cubic-bezier(.68,-0.35,.27,1.35);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .flip-card:hover .flip-card-inner,
+    .flip-card:focus .flip-card-inner {
+      transform: rotateY(180deg) scale(1.03) !important;
+      z-index: 2;
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 1.3em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px #e1aaff50;
+      padding: 1.6em 1.2em 1.5em 1.2em;
+      font-size: 1.16rem;
+    }
+    .flip-card-front {
+      background: linear-gradient(120deg, #fff 62%, #f8ddfd 100%);
+      color: #ff69b4;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.33rem;
+      letter-spacing: 0.2px;
+      position: relative;
+      overflow: hidden;
+      background-clip: padding-box;
+      z-index: 1;
+    }
+    .flair-shine {
+      content: '';
+      position: absolute;
+      left: -110%;
+      top: -50%;
+      width: 85%;
+      height: 100%;
+      background: linear-gradient(112deg, rgba(255,255,255,0.17) 0%, rgba(250,160,230,0.07) 80%, transparent 100%);
+      transform: skewX(-29deg);
+      animation: shine 3.9s linear infinite;
+      z-index: 2;
+      pointer-events: none;
+    }
+    @keyframes shine {
+      0% { left: -110%; }
+      70% { left: 116%; }
+      100% { left: 126%; }
+    }
+    .flip-card-back {
+      background: linear-gradient(115deg, #ff83c8 25%, #fbc5e3 100%);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.07rem;
+      transform: rotateY(180deg);
+      padding-top: 1.7em;
+      letter-spacing: 0.1px;
+      box-shadow: 0 1.2em 32px #fa8bb8ba inset;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .flip-card-front .emoji {
+      font-size: 3.6em;
+      margin-bottom: 0.3em;
+      display: block;
+      letter-spacing: 0.3em;
+    }
+    .flip-card-front .title {
+      margin-bottom: 0.2em;
+      font-size: 1.20em;
+      padding-top: 0.3em;
+      letter-spacing: -1px;
+    }
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5em 2em;
+      justify-content: center;
+      z-index: 2;
+      position: relative;
+    }
+    .mt-10 { margin-top: 2.5em;}
+    .next-btn {
+      display: inline-block;
+      margin: 2.5em auto 0 auto;
+      background: linear-gradient(90deg, #fa8bb8 0%, #feb7b6 85%);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2em;
+      font-weight: 700;
+      padding: 16px 54px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      box-shadow: 0 4px 20px #fbc2eb45;
+      transition: background 0.21s, transform 0.11s;
+      letter-spacing: .7px;
+      cursor: pointer;
+    }
+    .next-btn:hover {
+      background: linear-gradient(90deg, #ff63ba, #bca4da 90%);
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-center py-20 px-5">
+
+  <!-- Sparkle Confetti BG -->
+  <div class="confetti-bg" aria-hidden="true" id="star-bg"></div>
+
+  <h1 class="mb-8">Reasons Why I Love You 💖</h1>
+  <div class="card-container">
+    <!-- Card 1 -->
+    <div class="flip-card" tabindex="0">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <span class="emoji">🤗</span>
+          <span class="title">You're Always There</span>
+          <div class="flair-shine"></div>
+        </div>
+        <div class="flip-card-back">
+          <p>You’ve stood by my side no matter what. <br>Your presence is my safe place.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="flip-card" tabindex="0">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <span class="emoji">🧠</span>
+          <span class="title">You Understand Me</span>
+          <div class="flair-shine"></div>
+        </div>
+        <div class="flip-card-back">
+          <p>You know my mood even if I say nothing. <br>You just <em>get</em> me.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="flip-card" tabindex="0">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <span class="emoji">😂</span>
+          <span class="title">Endless Laughs</span>
+          <div class="flair-shine"></div>
+        </div>
+        <div class="flip-card-back">
+          <p>Our silly jokes make life lighter.<br>With you, even bad days are funny.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="flip-card" tabindex="0">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <span class="emoji">🎨</span>
+          <span class="title">Your Creative Soul</span>
+          <div class="flair-shine"></div>
+        </div>
+        <div class="flip-card-back">
+          <p>You turn everyday moments into colorful memories.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="flip-card" tabindex="0">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <span class="emoji">💖</span>
+          <span class="title">Unconditional Love</span>
+          <div class="flair-shine"></div>
+        </div>
+        <div class="flip-card-back">
+          <p>You love without reasons.<br>You are my heart’s happiest place.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Next button section -->
+  <div class="mt-10">
+    <a href="gift.html" class="next-btn">Next →</a>
+  </div>
+
+  <script>
+    // Falling sparkles background
+    const starBg = document.getElementById('star-bg');
+    const sparkleColors = ["#FFF6B3","#ffe5f9","#ffd8c7","#ffd6fc","#fbe6ea","#fff7cc"];
+    function makeStar() {
+      const s = document.createElement("div");
+      s.className = "confetti-star";
+      s.style.left = Math.random()*100 + "vw";
+      s.style.top = "-20px";
+      s.style.opacity = 0.5 + Math.random()*0.33;
+      s.innerHTML = `<svg width="17" height="17" viewBox="0 0 17 17"><polygon points="8,0 10,6 16,6 11,9 13,16 8,12 3,16 5,9 0,6 7,6" fill="${sparkleColors[Math.floor(Math.random()*sparkleColors.length)]}" opacity=".86"/></svg>`;
+      s.style.animationDuration = (5.5 + Math.random()*5.5) + "s";
+      starBg.appendChild(s);
+      setTimeout(()=>{s.remove();makeStar();},parseFloat(s.style.animationDuration)*1000);
+    }
+    for(let i=0;i<24;i++) setTimeout(makeStar,i*400);
+  </script>
+</body>
+</html>
